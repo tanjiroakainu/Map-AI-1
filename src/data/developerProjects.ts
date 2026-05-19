@@ -131,3 +131,15 @@ export function formatProjectsForChat(): string {
     return `${PROJECT_CATEGORY_LABELS[cat]}:\n${lines}`;
   }).join('\n\n');
 }
+
+/** Compact summary for AI system prompt (avoids token limits / provider errors) */
+export function formatProjectsSummaryForChat(): string {
+  return PROJECT_CATEGORIES.map((cat) => {
+    const items = getProjectsByCategory(cat);
+    const samples = items
+      .slice(0, 3)
+      .map((p) => p.title)
+      .join(', ');
+    return `- ${PROJECT_CATEGORY_LABELS[cat]} (${items.length}): e.g. ${samples}${items.length > 3 ? ', …' : ''}`;
+  }).join('\n');
+}

@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   const appUrl =
     process.env.APP_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
-    'https://world-explorer-map.vercel.app';
+    'https://map-ai-1.vercel.app';
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;

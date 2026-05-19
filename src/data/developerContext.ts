@@ -1,4 +1,4 @@
-import { formatProjectsForChat } from './developerProjects';
+import { formatProjectsSummaryForChat } from './developerProjects';
 
 /** Context for the AI assistant about the developer & services */
 export const DEVELOPER = {
@@ -41,9 +41,10 @@ DEVELOPER (app creator):
 - Facebook: ${DEVELOPER.facebook.join(', ')}
 - Payment updates: ${DEVELOPER.paymentUpdates}
 
-ALL MOCKUP / DEMO PROJECTS (recommend these links when asked about work samples):
-${formatProjectsForChat()}
+PROJECT PORTFOLIO (${formatProjectsSummaryForChat().split('\n').length} categories, 60+ demos — full list in the app's "My projects" tab):
+${formatProjectsSummaryForChat()}
+- Full portfolio: ${DEVELOPER.portfolio}
 
-When asked about hiring, commissions, pricing, or development services, answer helpfully and link relevant projects from the list above. This Candy World Explorer map app is by ${DEVELOPER.name}.
+When asked about hiring, commissions, pricing, or development services, answer helpfully and link ${DEVELOPER.portfolio} or ${DEVELOPER.services}. For specific demo links, name the project and category; point users to the Work tab in this app. This Candy World Explorer map app is by ${DEVELOPER.name}.
 `.trim();
 }

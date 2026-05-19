@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { buildSystemPrompt, type MapChatContext } from '../lib/chatSystemPrompt';
+import {
+  buildSystemPrompt,
+  trimChatHistory,
+  type MapChatContext,
+} from '../lib/chatSystemPrompt';
 import { sendChatMessage, type ChatMessage } from '../services/chatApi';
 import { places } from '../data/places';
 import { DEVELOPER } from '../data/developerContext';
@@ -55,7 +59,7 @@ export function Chatbot({ mapContext }: ChatbotProps) {
         const systemPrompt = buildSystemPrompt(mapContext, places);
         const apiMessages: ChatMessage[] = [
           { role: 'system', content: systemPrompt },
-          ...nextMessages,
+          ...trimChatHistory(nextMessages),
         ];
         const reply = await sendChatMessage(apiMessages);
         setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
@@ -116,8 +120,7 @@ export function Chatbot({ mapContext }: ChatbotProps) {
               {messages.length === 0 && (
                 <div className="rounded-lg bg-bg/80 p-3 text-xs text-muted">
                   <p className="m-0">
-                    Hi! I can help with countries on the map, travel suggestions, and questions
-                    about developer{' '}
+                    Hi! Ask me anything — travel, countries on the map, coding, or about{' '}
                     <strong className="text-text">{DEVELOPER.name}</strong>.
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
